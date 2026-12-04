@@ -3,7 +3,7 @@ const M=[
 {c:'Makis',id:'maguro',n:'Maki Maguro Oriental',p:30000,i:'assets/maguro.jpg',d:'Atún salteado con salsa ponsu de la casa y aguacate, envuelto en queso crema flameado, con reducción de atún y zanahoria al hilo.'},
 {c:'Makis',id:'tako',n:'Maki Tako Furay',p:33000,i:'assets/tako.jpg',d:'Maki crocante de langostino, queso crema y aguacate en panko, con tempura de wasabi y pulpo al olivo.'},
 {c:'Makis',id:'tako2',n:'Maki Ebi Tako Acevichado',p:33000,i:'assets/tako2.jpg',d:'Langostino furay, pulpo y aguacate envueltos en aguacate, con salsa acevichada y tanuki bitsu.'},
-{c:'Makis',id:'ceviche',n:'Maki Ceviche',p:null,i:'assets/ceviche.jpg',d:'Langostino furay y aguacate en arroz sazonado, coronado con ceviche de pescado blanco y mariscos y cancha crocante.'},
+{c:'Makis',id:'ceviche',n:'Maki Ceviche',p:30000,i:'assets/ceviche.jpg',d:'Langostino furay y aguacate en arroz sazonado, coronado con ceviche de pescado blanco y mariscos y cancha crocante.'},
 {c:'Makis',id:'cblack',n:'Maki Ceviche Black',p:33000,i:'assets/cblack.jpg',d:'Aguacate, calamar furay y arroz negro, con topping de ceviche de mariscos.'},
 {c:'Makis',id:'volcan',n:'Maki Volcán',p:26000,i:'assets/volcan.jpg',d:'Palmito apanado con queso crema y envuelto en aguacate, con salsa volcán, salsa spice, salsa tare y ajonjolí. 10 bocados.'},
 {c:'Makis',id:'tataki',n:'Maki Salmón Tataki',p:30000,i:'assets/tataki.jpg',d:'Langostino furay y aguacate envueltos en salmón sopleteado estilo tataki, con salsa acevichada y furikake.'},
@@ -41,10 +41,10 @@ ui();
 const FR=Array.from({length:152},(_,i)=>`assets/frames/f${String(i+1).padStart(3,'0')}.jpg`),N=FR.length,cv=$('#bg'),cx=cv.getContext('2d'),IM=FR.map((s,i)=>{const m=new Image();m.src=s;if(!i)m.onload=()=>draw(0);return m});
 let cur=0,tgt=0,shown=-1;
 function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;shown=-1}
-function draw(i){const m=IM[i];if(!m||!m.complete||!m.naturalWidth)return;const W=cv.width,H=cv.height,k=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;cx.drawImage(m,(W-w)/2,(H-h)/2,w,h);shown=i}
+function draw(i){const m=IM[i];if(!m||!m.complete||!m.naturalWidth)return;const W=cv.width,H=cv.height,k=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;cx.imageSmoothingQuality='high';cx.drawImage(m,(W-w)/2,(H-h)/2,w,h);shown=i}
 function scr(){const st=$('#story'),r=st.offsetHeight-innerHeight,y=scrollY,p=Math.min(1,Math.max(0,y/r));tgt=p*(N-1);
 const caps=document.querySelectorAll('.cap'),ch=Math.min(3,Math.floor(p*4));caps.forEach((c,i)=>c.classList.toggle('on',i===ch));
-$('#hint').style.opacity=y>40?0:1;$('#sh').style.opacity=Math.min(1,.8+Math.max(0,(y-r)/innerHeight)*.2)}
+$('#hint').style.opacity=y>40?0:1;$('#sh').style.opacity=Math.min(1,.7+Math.max(0,(y-r)/innerHeight)*.3)}
 function loop(){cur+=(tgt-cur)*.14;const i=Math.round(cur);if(i!==shown)draw(i);requestAnimationFrame(loop)}
 addEventListener('resize',size);addEventListener('scroll',scr,{passive:true});size();scr();draw(0);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)loop();else addEventListener('scroll',()=>{cur=tgt;draw(Math.round(cur))},{passive:true});
