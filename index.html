@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Yūgō Sushi · Fusión japonesa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="w"><a href="#inicio"><img class="logo" src="assets/logo.png" alt="Yūgō Sushi"></a>
+<nav><a href="#carta">Carta</a><a href="#ubicacion">Ubicación</a><span class="ab" id="est1"></span><button class="btn g" id="abrir">Mi pedido (<span id="n">0</span>)</button></nav></div></header>
+<main id="inicio">
+<canvas id="bg" aria-hidden="true"></canvas><div class="shade" id="sh"></div>
+<div class="story" id="story"><div class="stk"><div class="w">
+<div class="cap on"><h1>Dos cocinas en un mismo maki.</h1><p>Sushi de fusión japonesa del chef Samir Abdala.</p><div class="cta"><a class="btn" href="#carta">Ver la carta</a><button class="btn g" data-abrir>Hacer mi pedido</button></div></div>
+<div class="cap"><h2>Hecho al momento.</h2><p>Cada maki se arma y se corona frente a ti.</p></div>
+<div class="cap"><h2>Arroz de remolacha, salsa de ajonjolí.</h2><p>Color, textura crocante y un toque cremoso.</p></div>
+<div class="cap"><h2>Un bocado, dos cocinas.</h2><p>Pide por domicilio o recoge en el local.</p><a class="btn" href="#carta">Elegir mis makis</a></div>
+</div><span class="hint" id="hint">Desliza para ver más</span></div></div>
+<div class="pasos"><div class="w"><ol>
+<li><b>1</b><span><strong>Elige tus makis</strong>Agrégalos a tu pedido desde la carta.</span></li>
+<li><b>2</b><span><strong>Domicilio o recoger</strong>Te lo llevamos o pasas por el local.</span></li>
+<li><b>3</b><span><strong>Paga con Nequi o efectivo</strong>Confirmamos todo por WhatsApp.</span></li></ol></div></div>
+<section class="menu" id="carta"><div class="w"><h2>La carta</h2>
+<p class="sub">Cada plato sale al momento. Toca “Agregar” y arma tu pedido.</p><div class="fl" id="fl" role="group" aria-label="Categorías"></div><div class="grid" id="grid"></div></div></section>
+</main>
+<section class="ub" id="ubicacion"><div class="w"><div class="ubt"><h2>Ven a vernos</h2>
+<p>Cra. 26s #72x1-10, Morroquín I, Cali, Valle del Cauca</p>
+<div class="ab" id="est2"></div><ul class="hl" id="hl"></ul>
+<p class="nota">Calificación 4,9 ★ en Google (86 reseñas).</p>
+<div class="cta"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=3.4256983,-76.4851615">Cómo llegar desde mi ubicación</a>
+<a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/Sushi%20Yugo/@3.42569828,-76.48516146,17z?hl=es">Abrir en Google Maps</a></div>
+<p class="nota">¿Prefieres domicilio? Pídelo arriba y lo llevamos a tu casa.</p></div>
+<iframe title="Mapa de Yūgō Sushi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=3.4256983,-76.4851615&z=17&hl=es&output=embed"></iframe></div></section>
+<footer class="ft" id="contacto"><div class="w"><div><h3>Yūgō Sushi</h3>Comida fusión japonesa<br>Kra 26 s No. 72 x1 -10</div>
+<div><h3>Pedidos</h3>WhatsApp <a href="https://wa.me/573216150844">321 615 0844</a><br>Instagram <a href="https://www.instagram.com/sushi_yugo/">@sushi_yugo</a></div></div></footer>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Mi pedido"><h2>Mi pedido <button class="x" id="cerrar" aria-label="Cerrar">×</button></h2>
+<div id="items"></div><div class="tot"><span>Total</span><span id="tot">$0</span></div>
+<form id="fm"><fieldset><legend>¿Cómo lo recibes?</legend><div class="seg">
+<label><input type="radio" name="tipo" value="Domicilio" checked>Domicilio</label><label><input type="radio" name="tipo" value="Recoger en el local">Recoger en el local</label></div></fieldset>
+<input class="f" name="nombre" placeholder="Tu nombre" required autocomplete="name">
+<input class="f" name="tel" placeholder="Tu celular" required inputmode="tel" autocomplete="tel">
+<input class="f" id="dir" name="dir" placeholder="Dirección y barrio" required autocomplete="street-address">
+<p class="nota" id="nd">El valor del domicilio te lo confirmamos por WhatsApp.</p>
+<textarea class="f" name="nota" rows="2" placeholder="Notas del pedido (ej. chaufa de pollo, sin wasabi)"></textarea>
+<fieldset><legend>¿Cómo pagas?</legend><div class="seg">
+<label><input type="radio" name="pago" value="Nequi" checked>Nequi</label><label><input type="radio" name="pago" value="Efectivo">Efectivo</label></div></fieldset>
+<input class="f" id="cb" name="cambio" placeholder="¿Con cuánto pagas? (para el cambio)" hidden>
+<p class="nota" id="np">Te enviamos el número de Nequi por WhatsApp y confirmas con el comprobante.</p>
+<button class="btn" id="env" style="width:100%;margin-top:16px" disabled>Enviar pedido por WhatsApp</button></form></aside>
+
+<script src="app.js"></script>
+</body>
+</html>
