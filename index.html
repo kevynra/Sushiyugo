@@ -35,24 +35,49 @@
 <div class="cta"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=3.4256983,-76.4851615">Cómo llegar desde mi ubicación</a>
 <a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/Sushi%20Yugo/@3.42569828,-76.48516146,17z?hl=es">Abrir en Google Maps</a></div>
 <p class="nota">¿Prefieres domicilio? Pídelo arriba y lo llevamos a tu casa.</p></div>
-<iframe title="Mapa de Yūgō Sushi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=3.4256983,-76.4851615&z=17&hl=es&output=embed"></iframe></div></section>
+<div class="mp"><iframe title="Mapa de Yūgō Sushi" data-src="https://www.google.com/maps?q=3.4256983,-76.4851615&z=17&hl=es&output=embed" referrerpolicy="no-referrer-when-downgrade" hidden></iframe><div class="mpf" id="mpf"><p>El mapa lo carga Google y puede usar cookies.</p><button class="btn" id="mpb">Cargar mapa</button></div></div></div></section>
 <footer class="ft" id="contacto"><div class="w"><div><h3>Yūgō Sushi</h3>Comida fusión japonesa<br>Kra 26 s No. 72 x1 -10</div>
-<div><h3>Pedidos</h3>WhatsApp <a href="https://wa.me/573216150844">321 615 0844</a><br>Instagram <a href="https://www.instagram.com/sushi_yugo/">@sushi_yugo</a></div></div></footer>
+<div><h3>Pedidos</h3>WhatsApp <a href="https://wa.me/573216150844">321 615 0844</a><br>Instagram <a href="https://www.instagram.com/sushi_yugo/">@sushi_yugo</a></div><div><h3>Legal</h3><button class="lk" data-dlg="terminos">Términos y condiciones</button><br><button class="lk" data-dlg="cookies">Política de cookies</button></div></div></footer>
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" aria-label="Mi pedido"><h2>Mi pedido <button class="x" id="cerrar" aria-label="Cerrar">×</button></h2>
 <div id="items"></div><div class="tot"><span>Total</span><span id="tot">$0</span></div>
-<form id="fm"><fieldset><legend>¿Cómo lo recibes?</legend><div class="seg">
-<label><input type="radio" name="tipo" value="Domicilio" checked>Domicilio</label><label><input type="radio" name="tipo" value="Recoger en el local">Recoger en el local</label></div></fieldset>
+<form id="fm"><fieldset><legend>¿Cómo lo recibes?</legend><div class="seg s3">
+<label><input type="radio" name="tipo" value="Domicilio" checked>Domicilio</label><label><input type="radio" name="tipo" value="Recoger en el local">Recoger</label><label><input type="radio" name="tipo" value="Comer en el local">Comer aquí</label></div></fieldset>
 <input class="f" name="nombre" placeholder="Tu nombre" required autocomplete="name">
 <input class="f" name="tel" placeholder="Tu celular" required inputmode="tel" autocomplete="tel">
 <input class="f" id="dir" name="dir" placeholder="Dirección y barrio" required autocomplete="street-address">
+<input class="f" id="pers" name="pers" type="number" min="1" max="30" inputmode="numeric" placeholder="¿Cuántas personas son?" hidden>
 <p class="nota" id="nd">El valor del domicilio te lo confirmamos por WhatsApp.</p>
 <textarea class="f" name="nota" rows="2" placeholder="Notas del pedido (ej. chaufa de pollo, sin wasabi)"></textarea>
 <fieldset><legend>¿Cómo pagas?</legend><div class="seg">
 <label><input type="radio" name="pago" value="Nequi" checked>Nequi</label><label><input type="radio" name="pago" value="Efectivo">Efectivo</label></div></fieldset>
 <input class="f" id="cb" name="cambio" placeholder="¿Con cuánto pagas? (para el cambio)" hidden>
 <p class="nota" id="np">Te enviamos el número de Nequi por WhatsApp y confirmas con el comprobante.</p>
+<label class="acp"><input type="checkbox" id="acp" required> <span>Acepto los <button type="button" class="lk" data-dlg="terminos">términos y condiciones</button></span></label>
 <button class="btn" id="env" style="width:100%;margin-top:16px" disabled>Enviar pedido por WhatsApp</button></form></aside>
+
+<button class="fab" id="fab" aria-label="Ver mi pedido" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><b id="fn">0</b></button>
+<div class="ts" id="ts" role="status" aria-live="polite"></div>
+<div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p>Usamos solo lo necesario para que la página funcione. El mapa de Google puede usar cookies; si prefieres, no lo cargamos. <button class="lk" data-dlg="cookies">Más información</button></p><div><button class="btn g" id="ckn">Solo necesarias</button><button class="btn" id="cka">Aceptar todo</button></div></div>
+<dialog class="dlg" id="terminos"><article><h2>Términos y condiciones</h2><p class="nota">Última actualización: 4 de diciembre de 2026</p>
+<h3>1. Pedidos</h3><p>Los pedidos se envían por WhatsApp a Yūgō Sushi. Quedan confirmados solo cuando te respondemos y aceptamos tu pedido.</p>
+<h3>2. Precios</h3><p>Los precios están en pesos colombianos (COP) y pueden cambiar sin previo aviso. Vale el precio que te confirmemos al aceptar tu pedido. Las fotos son de referencia.</p>
+<h3>3. Domicilios</h3><p>El valor y el tiempo estimado del domicilio se confirman por WhatsApp según tu dirección. La cobertura es limitada.</p>
+<h3>4. Recoger y comer en el local</h3><p>Dependen del horario publicado en esta página y de la disponibilidad del local.</p>
+<h3>5. Pagos</h3><p>Puedes pagar con Nequi o en efectivo. Con Nequi te enviamos el número y confirmamos con el comprobante. En efectivo pagas al recibir o en el local; indica con cuánto pagas para llevar el cambio.</p>
+<h3>6. Cambios y cancelaciones</h3><p>Escríbenos lo antes posible por WhatsApp. Si ya empezamos a preparar tu pedido, puede que no sea posible cambiarlo o cancelarlo.</p>
+<h3>7. Alergias</h3><p>Nuestros platos pueden contener pescado, mariscos, gluten, soya, ajonjolí, frutos secos y lácteos. Si tienes alguna alergia, avísanos en las notas del pedido o por WhatsApp antes de confirmar.</p>
+<h3>8. Datos personales</h3><p>Tu nombre, celular y dirección se usan solo para atender tu pedido, conforme a la Ley 1581 de 2012. Esta página no los guarda: viajan en el mensaje de WhatsApp, que tiene sus propias políticas.</p>
+<h3>9. Cambios a estos términos</h3><p>Podemos actualizarlos cuando sea necesario. Siempre verás aquí la versión vigente.</p>
+<h3>Contacto</h3><p>WhatsApp 321 615 0844 · Instagram @sushi_yugo</p>
+<button class="btn" data-cerrar>Entendido</button></article></dialog>
+<dialog class="dlg" id="cookies"><article><h2>Política de cookies</h2><p class="nota">Última actualización: 4 de diciembre de 2026</p>
+<h3>¿Qué son?</h3><p>Son pequeños datos que el navegador guarda cuando visitas una página.</p>
+<h3>¿Qué usa esta página?</h3><p>No usamos cookies de publicidad ni de seguimiento propias. Guardamos en tu navegador solo tu elección sobre cookies, para no preguntarte cada vez.</p>
+<h3>Servicios de Google</h3><p>El mapa de Google Maps y las tipografías de Google Fonts los carga Google, que puede usar cookies o registrar tu dirección IP. Si eliges “Solo necesarias”, el mapa no se carga hasta que tú lo pidas.</p>
+<h3>Enlaces externos</h3><p>WhatsApp, Instagram y Google Maps tienen sus propias políticas.</p>
+<h3>Cambiar tu elección</h3><p>Borra los datos del sitio en tu navegador y volverás a ver el aviso.</p>
+<button class="btn" data-cerrar>Entendido</button></article></dialog>
 
 <script src="app.js"></script>
 </body>

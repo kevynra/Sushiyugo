@@ -25,17 +25,18 @@ document.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>tg(1));
 addEventListener('keydown',e=>e.key==='Escape'&&tg(0));
 function ui(){const L=M.filter(m=>C[m.id]);let t=0,n=0;
 $('#items').innerHTML=L.length?L.map(m=>{t+=m.p*C[m.id];n+=C[m.id];return`<div class="it"><span>${m.n}<br><small>${f(m.p)}</small></span><span class="q"><button data-q="${m.id}" data-d="-1" aria-label="Quitar uno">−</button>${C[m.id]}<button data-q="${m.id}" data-d="1" aria-label="Agregar uno">+</button></span></div>`}).join(''):'<p class="nota">Tu pedido está vacío. Elige algo de la carta.</p>';
-$('#tot').textContent=f(t);$('#n').textContent=n;$('#env').disabled=!n}
+$('#tot').textContent=f(t);$('#n').textContent=n;$('#fn').textContent=n;$('#fab').hidden=!n;$('#env').disabled=!n}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),q=e.target.closest('[data-q]');
-if(a){C[a.dataset.add]=(C[a.dataset.add]||0)+1;ui();tg(1)}
+if(a)agrega(a);
 if(q){const k=q.dataset.q;C[k]=Math.max(0,(C[k]||0)+ +q.dataset.d);ui()}});
-const fm=$('#fm'),sync=()=>{const d=fm.tipo.value==='Domicilio',e=fm.pago.value==='Efectivo';
-$('#dir').hidden=!d;$('#dir').required=d;$('#nd').textContent=d?'El valor del domicilio te lo confirmamos por WhatsApp.':'Te avisamos por WhatsApp cuando esté listo para recoger.';
+const fm=$('#fm'),sync=()=>{const t=fm.tipo.value,d=t==='Domicilio',l=t==='Comer en el local',e=fm.pago.value==='Efectivo';
+$('#dir').hidden=!d;$('#dir').required=d;$('#pers').hidden=!l;
+$('#nd').textContent=d?'El valor del domicilio te lo confirmamos por WhatsApp.':l?'Te confirmamos por WhatsApp y te esperamos en el local.':'Te avisamos por WhatsApp cuando esté listo para recoger.';
 $('#cb').hidden=!e;$('#np').hidden=e};fm.addEventListener('change',sync);sync();
 fm.onsubmit=e=>{e.preventDefault();const L=M.filter(m=>C[m.id]);if(!L.length)return;
 const t=L.reduce((s,m)=>s+m.p*C[m.id],0),d=new FormData(fm);
-const msg=`Hola Yūgō Sushi, quiero hacer un pedido:\n\n${L.map(m=>`• ${C[m.id]} x ${m.n} (${f(m.p*C[m.id])})`).join('\n')}\n\nTotal: ${f(t)}\nNombre: ${d.get('nombre')}\nCelular: ${d.get('tel')}\nEntrega: ${d.get('tipo')}${d.get('tipo')==='Domicilio'?'\nDirección: '+d.get('dir'):''}\nPago: ${d.get('pago')}${d.get('pago')==='Efectivo'&&d.get('cambio')?' (paga con '+d.get('cambio')+')':''}${d.get('nota')?'\nNotas: '+d.get('nota'):''}`;
-window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')};
+const msg=`Hola Yūgō Sushi, quiero hacer un pedido:\n\n${L.map(m=>`• ${C[m.id]} x ${m.n} (${f(m.p*C[m.id])})`).join('\n')}\n\nTotal: ${f(t)}\nNombre: ${d.get('nombre')}\nCelular: ${d.get('tel')}\nEntrega: ${d.get('tipo')}${d.get('tipo')==='Comer en el local'&&d.get('pers')?' ('+d.get('pers')+' personas)':''}${d.get('tipo')==='Domicilio'?'\nDirección: '+d.get('dir'):''}\nPago: ${d.get('pago')}${d.get('pago')==='Efectivo'&&d.get('cambio')?' (paga con '+d.get('cambio')+')':''}${d.get('nota')?'\nNotas: '+d.get('nota'):''}`;
+window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');toast('Abriendo WhatsApp con tu pedido…')};
 ui();
 
 const FR=Array.from({length:152},(_,i)=>`assets/frames/f${String(i+1).padStart(3,'0')}.jpg`),N=FR.length,cv=$('#bg'),cx=cv.getContext('2d'),IM=FR.map((s,i)=>{const m=new Image();m.src=s;if(!i)m.onload=()=>draw(0);return m});
@@ -64,3 +65,24 @@ function pintaHorario(){const e=estado(),d=ahora().d;
 for(const[id,t]of[['#est1',e.corto],['#est2',e.largo]]){const n=$(id);n.className='ab '+(e.on?'on':'off');n.innerHTML='<i></i><span>'+t+'</span>'}
 $('#hl').innerHTML=[1,2,3,4,5,6,0].map(k=>`<li class="${k===d?'hoy':''}"><span>${DIA[k][0].toUpperCase()+DIA[k].slice(1)}</span><span>${HORARIO[k]?hr(HORARIO[k][0])+' – '+hr(HORARIO[k][1]):'Cerrado'}</span></li>`).join('')}
 pintaHorario();setInterval(pintaHorario,30000);
+
+/* ===== Carrito animado ===== */
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function bump(el){if(rm)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+let tt;function toast(t){const s=$('#ts');s.textContent=t;s.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>s.classList.remove('on'),2000)}
+function agrega(b){const id=b.dataset.add,m=M.find(x=>x.id===id);C[id]=(C[id]||0)+1;ui();
+toast(m.n+' agregado · '+C[id]+' en tu pedido');b.textContent='Agregado ✓';setTimeout(()=>b.textContent='Agregar',1300);
+const dst=$('#fab');if(rm){return}
+const a=b.getBoundingClientRect(),z=dst.getBoundingClientRect(),d=document.createElement('div');d.className='fly';d.style.backgroundImage='url("'+m.i+'")';
+d.style.left=a.left+a.width/2-22+'px';d.style.top=a.top+a.height/2-22+'px';document.body.appendChild(d);
+d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${z.left+z.width/2-a.left-a.width/2}px,${z.top+z.height/2-a.top-a.height/2}px) scale(.3)`,opacity:.8}],{duration:650,easing:'cubic-bezier(.45,-.15,.7,.6)'}).onfinish=()=>{d.remove();bump(dst);bump($('#abrir'))}}
+/* ===== Términos, cookies y mapa ===== */
+document.addEventListener('click',e=>{const o=e.target.closest('[data-dlg]');if(o){$('#'+o.dataset.dlg).showModal();return}
+if(e.target.closest('[data-cerrar]'))e.target.closest('dialog').close()});
+document.querySelectorAll('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target===x)x.close()}));
+$('#fab').onclick=()=>tg(1);
+const loadMap=()=>{const f=document.querySelector('.mp iframe');if(!f.src)f.src=f.dataset.src;f.hidden=false;$('#mpf').hidden=true};
+const KC='yugo_cookies';let ck=null;try{ck=localStorage.getItem(KC)}catch(e){}
+const setCk=v=>{try{localStorage.setItem(KC,v)}catch(e){}$('#ck').hidden=true;if(v==='all')loadMap()};
+if(ck==='all')loadMap();if(!ck)$('#ck').hidden=false;
+$('#cka').onclick=()=>setCk('all');$('#ckn').onclick=()=>setCk('min');$('#mpb').onclick=loadMap;
